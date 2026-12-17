@@ -1,29 +1,18 @@
 # Fixation Solaire
 
-Application Android pour calculer les **corners (cornières) de 6 m**, les **rails** et les **clamps** nécessaires
-aux supports de panneaux solaires, avec simulation 3D et plan de coupe.
+Application Android pour faire le devis de fixation de panneaux solaires, en FCFA.
 
 ## Fonctionnalités
 
-- Système : corner seulement, rail + clamp (sur toit), ou mixte corner + rail
-  (barre du haut et/ou du bas en rail).
-- Nombre de panneaux, puis choix des rangées (1 rangée de 8, 4+4, 3+3+2…) avec
-  le nombre de corners pour chaque choix.
-- Réglage de chaque cadre un par un : panneaux, pieds devant / derrière
-  (nombre et hauteur), supports du milieu, crochets.
-- Vue 3D (tourner avec le doigt), vue de côté avec l'inclinaison.
-- Liste des pièces, plan de coupe optimisé, soudures de raccord pour les
-  pièces de plus de 6 m, prix total.
-- Coûts : prix de chaque article (modifiable), anti-rouille et diluant,
-  points de soudure et baguettes (paquet, demi-paquet, pièce), disques,
-  main-d’œuvre, transport, remise.
-- Ticket d’installation numéroté, en PDF à partager sur WhatsApp, avec historique.
-- Copier la liste ou l’envoyer sur WhatsApp.
-- Mise à jour intégrée : l'application vérifie la dernière version publiée
-  dans **Releases** et propose de l'installer.
-
-Réglages par défaut : panneau 115 × 230 cm, pieds devant 55 cm, derrière 85 cm,
-semelles 15 cm, crochets 10 cm (2 par panneau).
+- On dessine l'endroit (1 carré = 1 m) et on tape les mètres de chaque côté :
+  l'appli montre les panneaux qui rentrent.
+- On choisit chaque pièce sur une image : panneau, rail, clamps, pattes de toit
+  ou cornière, sur tôle, au sol ou sur dalle.
+- Le devis se calcule tout seul ; les prix modifiés sont gardés.
+- Devis numérotés et enregistrés, envoi en PDF ou sur WhatsApp.
+- Mise à jour intégrée depuis **Releases**.
+- L'ancien calculateur (soudure, peinture, plan de coupe, anciens tickets)
+  reste accessible par un lien en bas de page.
 
 ## Construire l'application
 
@@ -43,7 +32,8 @@ et l'installer (autoriser l'installation depuis le navigateur si demandé).
 ## Structure
 
 ```
-assets/app/index.html   calculateur (calculs, 3D, plan de coupe)
+assets/app/index.html   devis (dessin, pièces en images, calculs)
+assets/app/ancien.html  ancien calculateur
 lib/main.dart           application Android (affiche le calculateur)
 lib/updater.dart        mises à jour depuis GitHub Releases
 tool/prepare_android.sh prépare le dossier android/

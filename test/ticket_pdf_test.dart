@@ -16,7 +16,8 @@ void main() {
 
   test('construction du PDF du ticket', () async {
     final bytes = await buildTicketPdf({
-      'no': 'T-2026-0001',
+      'title': 'DEVIS',
+      'no': 'D-2026-0001',
       'date': '2026-11-17T14:55:56.879Z',
       'company': {'name': 'SOLAIRE PRO', 'phone': '06 123 45 67', 'address': ''},
       'client': {'name': 'Jean Mabiala', 'phone': '', 'lieu': 'Brazzaville'},

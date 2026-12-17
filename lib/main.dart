@@ -8,10 +8,13 @@ import 'package:webview_flutter/webview_flutter.dart';
 import 'ticket_pdf.dart';
 import 'updater.dart';
 
+/// Même couleur que le haut et le bas de la page.
+const Color kBar = Color(0xFF0D0F11);
+
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-    statusBarColor: kGreen,
+    statusBarColor: kBar,
     statusBarIconBrightness: Brightness.light,
   ));
   runApp(const FixationSolaireApp());
@@ -47,7 +50,7 @@ class _CalculScreenState extends State<CalculScreen> {
     super.initState();
     _web = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setBackgroundColor(const Color(0xFFF2F4F1))
+      ..setBackgroundColor(const Color(0xFFD5DBE0))
       ..addJavaScriptChannel('Natif', onMessageReceived: _onMessage)
       ..setNavigationDelegate(NavigationDelegate(
         onPageFinished: (_) {
@@ -109,15 +112,14 @@ class _CalculScreenState extends State<CalculScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: kGreen,
+      backgroundColor: kBar,
       body: SafeArea(
-        bottom: false,
         child: Stack(
           children: [
             WebViewWidget(controller: _web),
             if (_loading)
               const ColoredBox(
-                color: Color(0xFFF2F4F1),
+                color: Color(0xFFD5DBE0),
                 child: Center(child: CircularProgressIndicator(color: kGreen)),
               ),
           ],

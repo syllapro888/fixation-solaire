@@ -57,6 +57,8 @@ Future<Uint8List> buildTicketPdf(Map<String, dynamic> t) async {
       .map((e) => Map<String, dynamic>.from(e as Map))
       .toList();
   final cur = clean(t['cur']);
+  // « DEVIS » pour le nouvel écran ; les anciens tickets gardent leur titre.
+  final title = clean(t['title']).isEmpty ? "TICKET D'INSTALLATION" : clean(t['title']);
 
   pw.Widget cell(String s,
           {bool right = false, bool bold = false, PdfColor? color, double size = 10}) =>
@@ -120,7 +122,7 @@ Future<Uint8List> buildTicketPdf(Map<String, dynamic> t) async {
       pw.Center(
         child: pw.Column(children: [
           pw.Text(
-              clean(company['name']).isEmpty ? 'Ticket d\'installation' : clean(company['name']),
+              clean(company['name']).isEmpty ? 'Fixation solaire' : clean(company['name']),
               style: pw.TextStyle(fontSize: 22, fontWeight: pw.FontWeight.bold, color: _green)),
           if (clean(company['phone']).isNotEmpty)
             pw.Text('Tel : ${clean(company['phone'])}', style: const pw.TextStyle(color: _grey)),
@@ -132,7 +134,7 @@ Future<Uint8List> buildTicketPdf(Map<String, dynamic> t) async {
       pw.Divider(color: _green, thickness: 2),
       pw.SizedBox(height: 6),
       pw.Center(
-          child: pw.Text("TICKET D'INSTALLATION",
+          child: pw.Text(title,
               style: pw.TextStyle(fontSize: 16, fontWeight: pw.FontWeight.bold))),
       pw.Center(
           child: pw.Text('N° ${clean(t['no'])}',
@@ -186,5 +188,5 @@ Future<Uint8List> buildTicketPdf(Map<String, dynamic> t) async {
 Future<void> shareTicketPdf(Map<String, dynamic> t) async {
   final bytes = await buildTicketPdf(t);
   final no = clean(t['no']).replaceAll(RegExp(r'[^A-Za-z0-9-]'), '');
-  await Printing.sharePdf(bytes: bytes, filename: 'Ticket-$no.pdf');
+  await Printing.sharePdf(bytes: bytes, filename: '${t['title'] == null ? 'Ticket' : 'Devis'}-$no.pdf');
 }
